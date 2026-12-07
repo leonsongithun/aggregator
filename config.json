@@ -180,7 +180,7 @@
         },
         "telegram": {
             "enable": true,
-            "pages": 2,
+            "pages": 1,
             "exclude": "",
             "channels": {
                 "v2ray_configs": {
