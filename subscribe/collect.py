@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import time
+from datetime import date
 
 import executable
 import pipeline
@@ -24,6 +25,7 @@ from config.models import NodeInput, SiteConfig, StorageItem
 from crawl.helpers import check_status, naming_task
 from discovery import AirportRecord, collect_airport, parse_records, save_records
 from logger import logger
+from registry import REGISTRY_FILENAME, AirportRegistry
 from urlvalidator import isurl
 from workflow import TaskConfig
 
@@ -44,7 +46,7 @@ def assign(
     display: bool = True,
     num_threads: int = 0,
     **kwargs: object,
-) -> list[TaskConfig]:
+) -> tuple[list[TaskConfig], AirportRegistry]:
     def load_exist(username: str, gist_id: str, access_token: str, filename: str) -> list[str]:
         if not filename:
             return []
@@ -87,6 +89,9 @@ def assign(
     username = utils.trim(kwargs.get("username", ""))
     skip_captcha = kwargs.get("skip_captcha", False)
 
+    # 加载注册失败重试登记表（Gist 保存，跨运行有效）
+    registry = _load_registry(username, gist_id, access_token)
+
     # 加载已有订阅
     subscriptions = load_exist(username, gist_id, access_token, subscribes_file)
     logger.info(f"load exists subscription finished, count: {len(subscriptions)}")
@@ -112,7 +117,7 @@ def assign(
     # 仅更新已有订阅
     if tasks and kwargs.get("refresh", False):
         logger.info("skip registering new accounts, will use existing subscriptions for refreshing")
-        return tasks
+        return tasks, registry
 
     records: dict[str, AirportRecord] = {}
     delimiter = "@#@#"
@@ -162,7 +167,7 @@ def assign(
 
     if not records:
         logger.error("cannot collect any new airport for free use")
-        return tasks
+        return tasks, registry
 
     if overwrite:
         save_records(records=records, filepath=fullpath, delimiter=delimiter, full=True)
@@ -181,6 +186,21 @@ def assign(
             )
         )
 
+    # 注册失败重试登记：3 次失败后冷却 15 天再试一次，仍失败则永久放弃
+    if len(registry) > 0:
+        today = date.today()
+        kept: list[SiteConfig] = []
+        skipped: dict[str, int] = {}
+        for site in sites:
+            allowed, reason = registry.should_attempt(site.domain, today)
+            if allowed:
+                kept.append(site)
+            else:
+                skipped[reason] = skipped.get(reason, 0) + 1
+        if skipped:
+            logger.info(f"skip {sum(skipped.values())} airport sites by retry registry, detail: {skipped}")
+        sites = kept
+
     assigned, _ = pipeline.assign_sites(
         sites=sites,
         groups={},
@@ -189,7 +209,73 @@ def assign(
         allow_gmail_alias=allow_gmail_alias,
     )
     tasks.extend(assigned)
-    return tasks
+    return tasks, registry
+
+
+def _load_registry(username: str, gist_id: str, access_token: str) -> AirportRegistry:
+    registry = AirportRegistry()
+    if not username or not gist_id or not access_token:
+        return registry
+    try:
+        tool = push.PushToGist(token=access_token)
+        url = tool.raw_url(item=StorageItem(username=username, gist_id=gist_id, filename=REGISTRY_FILENAME))
+        content = utils.http_get(url=url, timeout=30)
+        if content:
+            registry = AirportRegistry.from_json(content)
+            logger.info(f"loaded airport registry, entries: {len(registry)}, summary: {registry.summarize()}")
+    except Exception:
+        logger.warning("cannot load airport registry, continue without it")
+    return registry
+
+
+def _save_registry(username: str, gist_id: str, access_token: str, registry: AirportRegistry) -> None:
+    if registry is None or not registry.dirty:
+        return
+    if not username or not gist_id or not access_token:
+        logger.warning("skip saving airport registry because gist config is missing")
+        return
+    try:
+        content = registry.to_json()
+        client = push.PushToGist(token=access_token)
+        item = StorageItem(username=username, gist_id=gist_id, filename=REGISTRY_FILENAME)
+        ok = client.push_to(content=content, item=item, group="collect-registry")
+        if ok:
+            registry.mark_saved()
+            logger.info(f"airport registry saved, entries: {len(registry)}")
+    except Exception:
+        logger.error("failed to save airport registry")
+
+
+def _record_registry_outcomes(
+    tasks: list[TaskConfig],
+    results: list[tuple[int, list[dict[str, object]]]],
+    registry: AirportRegistry,
+) -> None:
+    """Record one registration attempt per fresh Collect task.
+
+    Tasks that came with an existing subscription (refresh tasks) are
+    not registration attempts and are ignored. A task counts as a
+    success when it fetched at least one proxy, otherwise as a failure:
+    re-registering a site whose subscription yields nothing is as
+    wasteful as re-registering one that refuses to register.
+    """
+    if registry is None or not tasks:
+        return
+    by_id: dict[int, list] = {}
+    for item in results or []:
+        if item and len(item) >= 2 and item[0] >= 0:
+            by_id[item[0]] = item[1]
+    today = date.today()
+    for index, task in enumerate(tasks):
+        if not task or not task.domain or not task.nodes.empty():
+            continue
+        proxies = by_id.get(task.taskid)
+        if proxies is None and index < len(results or []):
+            proxies = results[index][1] if len(results[index]) >= 2 else []
+        if proxies:
+            registry.record_success(task.domain)
+        else:
+            registry.record_failure(task.domain, today, "no proxy fetched")
 
 
 def aggregate(args: argparse.Namespace) -> None:
@@ -209,7 +295,7 @@ def aggregate(args: argparse.Namespace) -> None:
     access_token = utils.trim(args.key)
     username, gist_id = parse_gist_link(args.gist)
 
-    tasks = assign(
+    tasks, registry = assign(
         bin_name=subconverter_bin,
         domains_file="domains.txt",
         overwrite=args.overwrite,
@@ -241,6 +327,11 @@ def aggregate(args: argparse.Namespace) -> None:
         os.remove(generate_conf)
 
     results = pipeline.execute_tasks(tasks)
+
+    # 记录本次注册结果并保存登记表（即使本次 0 节点也要保存，否则失败记录会丢失）
+    _record_registry_outcomes(tasks, results, registry)
+    _save_registry(username, gist_id, access_token, registry)
+
     proxies = list(itertools.chain.from_iterable([x[1] for x in results if x]))
 
     if len(proxies) == 0:
