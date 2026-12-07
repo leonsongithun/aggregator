@@ -21,7 +21,152 @@
         },
         "include_nodes": true,
         "max_fails": 5,
-        "pages": [],
+        "pages": [
+            {
+                "enable": true,
+                "url": "https://clashnode.com/",
+                "include": "",
+                "exclude": "",
+                "paged": false,
+                "placeholder": "",
+                "start": 1,
+                "end": 1,
+                "task": {
+                    "rename": ""
+                },
+                "push_to": [
+                    "process"
+                ]
+            },
+            {
+                "enable": true,
+                "url": "https://clashnode.com/free-nodes/",
+                "include": "",
+                "exclude": "",
+                "paged": false,
+                "placeholder": "",
+                "start": 1,
+                "end": 1,
+                "task": {
+                    "rename": ""
+                },
+                "push_to": [
+                    "process"
+                ]
+            },
+            {
+                "enable": true,
+                "url": "https://clashnode.com/clash/",
+                "include": "",
+                "exclude": "",
+                "paged": false,
+                "placeholder": "",
+                "start": 1,
+                "end": 1,
+                "task": {
+                    "rename": ""
+                },
+                "push_to": [
+                    "process"
+                ]
+            },
+            {
+                "enable": true,
+                "url": "https://nodefree.org/",
+                "include": "",
+                "exclude": "",
+                "paged": false,
+                "placeholder": "",
+                "start": 1,
+                "end": 1,
+                "task": {
+                    "rename": ""
+                },
+                "push_to": [
+                    "process"
+                ]
+            },
+            {
+                "enable": true,
+                "url": "https://nodefree.org/free-nodes/",
+                "include": "",
+                "exclude": "",
+                "paged": false,
+                "placeholder": "",
+                "start": 1,
+                "end": 1,
+                "task": {
+                    "rename": ""
+                },
+                "push_to": [
+                    "process"
+                ]
+            },
+            {
+                "enable": true,
+                "url": "https://www.v2rayshare.com/",
+                "include": "",
+                "exclude": "",
+                "paged": false,
+                "placeholder": "",
+                "start": 1,
+                "end": 1,
+                "task": {
+                    "rename": ""
+                },
+                "push_to": [
+                    "process"
+                ]
+            },
+            {
+                "enable": true,
+                "url": "https://www.v2rayshare.com/free-v2ray/",
+                "include": "",
+                "exclude": "",
+                "paged": false,
+                "placeholder": "",
+                "start": 1,
+                "end": 1,
+                "task": {
+                    "rename": ""
+                },
+                "push_to": [
+                    "process"
+                ]
+            },
+            {
+                "enable": true,
+                "url": "https://clashgithub.com/",
+                "include": "",
+                "exclude": "",
+                "paged": false,
+                "placeholder": "",
+                "start": 1,
+                "end": 1,
+                "task": {
+                    "rename": ""
+                },
+                "push_to": [
+                    "process"
+                ]
+            },
+            {
+                "enable": true,
+                "url": "https://freeclashnode.com/",
+                "include": "",
+                "exclude": "",
+                "paged": false,
+                "placeholder": "",
+                "start": 1,
+                "end": 1,
+                "task": {
+                    "rename": ""
+                },
+                "push_to": [
+                    "process"
+                ]
+            }
+        ],
         "persist": {
             "nodes": "process-crawledproxies",
             "subscribe": "process-crawledsubs"
@@ -34,10 +179,161 @@
             "rename": ""
         },
         "telegram": {
-            "channels": {},
-            "enable": false,
+            "enable": true,
+            "pages": 2,
             "exclude": "",
-            "pages": 5
+            "channels": {
+                "v2ray_configs": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "v2rayfree": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "v2rayng": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "freev2ray": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "clash_config": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "sublink": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "v2ray_subscribe": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "freenode": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "nodefree": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "v2ray_channel": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "proxyfree": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "shadowsocks": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "vpnfree": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "free_vpn": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                },
+                "jichangtuijian": {
+                    "include": "",
+                    "exclude": "",
+                    "task": {
+                        "rename": ""
+                    },
+                    "push_to": [
+                        "process"
+                    ]
+                }
+            }
         },
         "twitter": {
             "enable": false,
@@ -69,7 +365,368 @@
             }
         }
     },
-    "sites": [],
+    "sites": [
+        {
+            "name": "gh-sub",
+            "subscribe": [
+                "https://raw.githubusercontent.com/xiaobaiTON/gh-sub/main/sub.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "free-nodes",
+            "subscribe": [
+                "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "free-servers",
+            "subscribe": [
+                "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "get-subscribe",
+            "subscribe": [
+                "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "nomorewalls",
+            "subscribe": [
+                "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "v2rayaggregator",
+            "subscribe": [
+                "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge_base64.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "freenodess",
+            "subscribe": [
+                "https://raw.githubusercontent.com/freenodess/freenodess/refs/heads/main/nodes/v2ray-base64.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "freefq",
+            "subscribe": [
+                "https://raw.githubusercontent.com/freefq/free/master/v2"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "free-vless-ru",
+            "subscribe": [
+                "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/HEAD/sub.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "free-vpn-subs",
+            "subscribe": [
+                "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/HEAD/output/v2ray-base64.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "hiddify-ru",
+            "subscribe": [
+                "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/HEAD/sub.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "happ-v2rayng",
+            "subscribe": [
+                "https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/HEAD/sub.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "free-nodes-clash",
+            "subscribe": [
+                "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/HEAD/clash_config.yaml"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "v2hubir",
+            "subscribe": [
+                "https://raw.githubusercontent.com/V2HUBIR/V2HUBIR-Free-V2Ray-Configs-free-Sub/HEAD/sub.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "bushilian",
+            "subscribe": [
+                "https://raw.githubusercontent.com/bushilian/bushilian/HEAD/sub"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "my-free-nodes",
+            "subscribe": [
+                "https://raw.githubusercontent.com/yugezhang27-bit/my-free-nodes/HEAD/clash.yaml"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "free-nodes-sub",
+            "subscribe": [
+                "https://raw.githubusercontent.com/longyang1233/free-nodes-sub/HEAD/clash.yaml"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        },
+        {
+            "name": "haiwanai",
+            "subscribe": [
+                "https://raw.githubusercontent.com/haiwanai/free-nodes/HEAD/sub.txt"
+            ],
+            "domain": "",
+            "enable": true,
+            "rename": "",
+            "include": "",
+            "exclude": "",
+            "push_to": [
+                "process"
+            ],
+            "ignore_default_exclude": true,
+            "check_alive": true,
+            "max_rate": 2.5,
+            "count": 1,
+            "coupon": "",
+            "require_tls": false
+        }
+    ],
     "storage": {
         "base": "",
         "domain": "",
