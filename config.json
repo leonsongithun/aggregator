@@ -1,0 +1,105 @@
+{
+    "crawl": {
+        "enable": true,
+        "exclude": "",
+        "github": {
+            "enable": true,
+            "exclude": "",
+            "exclude_repos": [],
+            "pages": 2,
+            "push_to": [
+                "process"
+            ]
+        },
+        "google": {
+            "days": 7,
+            "enable": false,
+            "exclude": "",
+            "exclude_sites": [],
+            "limit": 100,
+            "push_to": []
+        },
+        "include_nodes": true,
+        "max_fails": 5,
+        "pages": [],
+        "persist": {
+            "nodes": "process-crawledproxies",
+            "subscribe": "process-crawledsubs"
+        },
+        "repositories": [],
+        "scripts": [],
+        "task": {
+            "exclude": "",
+            "include": "",
+            "rename": ""
+        },
+        "telegram": {
+            "channels": {},
+            "enable": false,
+            "exclude": "",
+            "pages": 5
+        },
+        "twitter": {
+            "enable": false,
+            "users": {}
+        },
+        "yandex": {
+            "days": 3,
+            "enable": false,
+            "exclude": "",
+            "exclude_sites": [],
+            "pages": 5,
+            "push_to": []
+        }
+    },
+    "groups": {
+        "process": {
+            "emoji": true,
+            "list_only": true,
+            "regularize": {
+                "digits": 2,
+                "enable": false,
+                "locate": true,
+                "residential": true
+            },
+            "targets": {
+                "clash": "process-clash",
+                "singbox": "process-singbox",
+                "v2ray": "process-v2ray"
+            }
+        }
+    },
+    "sites": [],
+    "storage": {
+        "base": "",
+        "domain": "",
+        "engine": "gist",
+        "items": {
+            "process-clash": {
+                "filename": "process-clash.yaml",
+                "gist_id": "8a1e1254f6d862d9c2e9a16f35e1a490",
+                "username": "leonsongithun"
+            },
+            "process-crawledproxies": {
+                "filename": "process-crawledproxies.json",
+                "gist_id": "8a1e1254f6d862d9c2e9a16f35e1a490",
+                "username": "leonsongithun"
+            },
+            "process-crawledsubs": {
+                "filename": "process-crawledsubs.json",
+                "gist_id": "8a1e1254f6d862d9c2e9a16f35e1a490",
+                "username": "leonsongithun"
+            },
+            "process-singbox": {
+                "filename": "process-singbox.json",
+                "gist_id": "8a1e1254f6d862d9c2e9a16f35e1a490",
+                "username": "leonsongithun"
+            },
+            "process-v2ray": {
+                "filename": "process-v2ray.txt",
+                "gist_id": "8a1e1254f6d862d9c2e9a16f35e1a490",
+                "username": "leonsongithun"
+            }
+        }
+    }
+}
