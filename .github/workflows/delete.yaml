@@ -1,7 +1,7 @@
 name: Delete
 on:
-  schedule:
-    - cron: "0 0 * * SUN"
+  # native schedule removed 2026-12-12; driven by external timer (Sun 08:00 CST)
+  workflow_dispatch:
 
 jobs:
   del_runs:
