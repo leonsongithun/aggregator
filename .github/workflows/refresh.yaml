@@ -1,8 +1,6 @@
 name: Refresh
 on:
-  # performed every six hours
-  schedule:
-    - cron: "0 */6 * * *"
+  # native schedule removed 2026-12-12; driven by external timer (every 6h CST)
   workflow_dispatch:
 
 concurrency:
