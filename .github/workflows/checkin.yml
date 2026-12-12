@@ -1,7 +1,6 @@
 name: Checkin
 on:
-  schedule:
-    - cron: "45 02 * * *"
+  # native schedule removed 2026-12-12; manual dispatch only
   workflow_dispatch:
 
 jobs:
