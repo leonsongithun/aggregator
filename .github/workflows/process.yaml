@@ -1,8 +1,6 @@
 name: Process
 on:
-  schedule:
-    - cron: "05 03 * * *"
-    - cron: "05 11 * * *"
+  # native schedule removed 2026-12-12; driven by external timer (11:05/19:05 CST)
   workflow_dispatch:
 
 concurrency:
